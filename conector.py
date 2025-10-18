@@ -4,14 +4,14 @@ import csv
 from io import StringIO
 import os
 
-app = Flask(_name_)
+app = Flask(__name__)
 
 # PostgreSQL connection parameters
-DB_HOST = os.getenv('DB_HOST', 'localhost')
+DB_HOST = os.getenv('DB_HOST', '52.90.165.189')
 DB_PORT = os.getenv('DB_PORT', '5432')
-DB_NAME = os.getenv('DB_NAME', 'freefall_db')
-DB_USER = os.getenv('DB_USER', 'postgres')
-DB_PASSWORD = os.getenv('DB_PASSWORD', 'postgres')
+DB_NAME = os.getenv('DB_NAME', 'iotbd')
+DB_USER = os.getenv('DB_USER', 'iotbd')
+DB_PASSWORD = os.getenv('DB_PASSWORD', 'SoosIOT')
 
 # Initialize PostgreSQL database
 def init_db():
@@ -23,19 +23,9 @@ def init_db():
         password=DB_PASSWORD
     )
     c = conn.cursor()
-    c.execute('''CREATE TABLE IF NOT EXISTS freefall_data (
-        session_id INTEGER,
-        timestamp BIGINT,
-        accelX REAL,
-        accelY REAL,
-        accelZ REAL,
-        gyroX REAL,
-        gyroY REAL,
-        gyroZ REAL,
-        posX REAL,
-        posY REAL,
-        posZ REAL
-    )''')
+    # La tabla ya existe en la base de datos remota
+    # No es necesario crearla aquí
+    pass
     conn.commit()
     conn.close()
 
@@ -63,8 +53,8 @@ def receive_data():
         for row in csv_reader:
             if len(row) == 11:  # Ensure correct number of columns
                 c.execute('''INSERT INTO freefall_data (
-                    session_id, timestamp, accelX, accelY, accelZ,
-                    gyroX, gyroY, gyroZ, posX, posY, posZ
+                    session_id, timestamp_ms, accel_x, accel_y, accel_z,
+                    gyro_x, gyro_y, gyro_z, pos_x, pos_y, pos_z
                 ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)''',
                 (
                     int(row[0]), int(row[1]),
@@ -80,6 +70,6 @@ def receive_data():
     except Exception as e:
         return f"Error: {str(e)}", 500
 
-if _name_ == '_main_':
+if __name__ == '__main__':
     init_db()
     app.run(host='0.0.0.0', port=5000)

@@ -1,3 +1,4 @@
+
 # Sistema de Detección de Caída Libre
 
 Dashboard web en tiempo real para monitoreo de sensores IMU (Acelerómetro + Giroscopio) en experimentos de caída libre.

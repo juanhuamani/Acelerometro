@@ -2,14 +2,15 @@ import { Pool, PoolConfig } from 'pg';
 
 // Configuración de la conexión a PostgreSQL
 const poolConfig: PoolConfig = {
-  host: process.env.DB_HOST || 'localhost',
+  host: process.env.DB_HOST || '52.90.165.189',
   port: parseInt(process.env.DB_PORT || '5432'),
-  database: process.env.DB_NAME || 'freefall_db',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
-  max: 20,
+  database: process.env.DB_NAME || 'iotbd',
+  user: process.env.DB_USER || 'iotbd',
+  password: process.env.DB_PASSWORD || 'SoosIOT',
+  max: 10,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 2000,
+  connectionTimeoutMillis: 10000, // 10 segundos para conexión remota
+  query_timeout: 30000, // 30 segundos para queries
 };
 
 let pool: Pool | null = null;

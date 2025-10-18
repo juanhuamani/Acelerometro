@@ -22,16 +22,13 @@ services:
     build: .
     container_name: freefall_flask
     environment:
-      DB_HOST: postgres
+      DB_HOST: 52.90.165.189
       DB_PORT: 5432
-      DB_NAME: freefall_db
-      DB_USER: postgres
-      DB_PASSWORD: postgres
+      DB_NAME: iotbd
+      DB_USER: iotbd
+      DB_PASSWORD: SoosIOT
     ports:
       - "5000:5000"
-    depends_on:
-      postgres:
-        condition: service_healthy
     restart: unless-stopped
 
 volumes:
